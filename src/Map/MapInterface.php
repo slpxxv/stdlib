@@ -21,6 +21,9 @@ use Slpxxv\Stdlib\Collection;
  */
 interface MapInterface extends Collection
 {
+    /** @param TKey $key */
+    public function has(int|string $key): bool;
+
     /**
      * Returns all keys for this map.
      *
@@ -49,6 +52,12 @@ interface MapInterface extends Collection
     public function get(int|string $key, mixed $default = null): mixed;
 
     /**
+     * @param TKey $key
+     * @return TValue
+     */
+    public function require(int|string $key): mixed;
+
+    /**
      * Remove mapping from the map for a key.
      *
      * @param TKey $key
@@ -57,4 +66,10 @@ interface MapInterface extends Collection
      *  Returns removed value, otherwise null.
      */
     public function remove(int|string $key): mixed;
+
+    /** @return $this */
+    public function values(): static;
+
+    /** @return iterable<TKey, array{key: TKey, value: TValue}> */
+    public function entries(): iterable;
 }

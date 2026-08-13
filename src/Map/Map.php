@@ -12,6 +12,7 @@
 namespace Slpxxv\Stdlib\Map;
 
 use Slpxxv\Stdlib\StdArray;
+use Slpxxv\Stdlib\Exception\KeyNotFoundException;
 
 /**
  * @template TKey of array-key
@@ -46,6 +47,10 @@ class Map extends StdArray implements MapInterface
         return \array_keys($this->data);
     }
 
+    public function has(int|string $key): bool {
+        return \array_key_exists($key, $this->data);
+    }
+
     /**
      * @inheritDoc
      */
@@ -60,7 +65,15 @@ class Map extends StdArray implements MapInterface
      * @inheritDoc
      */
     public function get(int|string $key, mixed $default = null): mixed {
-        return $this[$key] ?? $default;
+        return $this->has($key) ? $this->data[$key] : $default;
+    }
+
+    public function require(int|string $key): mixed {
+        if (!$this->has($key)) {
+            throw KeyNotFoundException::forKey($key);
+        }
+
+        return $this->data[$key];
     }
 
     /**
@@ -71,5 +84,62 @@ class Map extends StdArray implements MapInterface
         unset($this[$key]);
 
         return $previousValue;
+    }
+
+    public function entries(): iterable {
+        foreach ($this->data as $key => $value) {
+            yield $key => ['key' => $key, 'value' => $value];
+        }
+    }
+
+    public function putIfAbsent(int|string $key, mixed $value): mixed {
+        if (!$this->has($key)) {
+            $this->data[$key] = $value;
+        }
+
+        return $this->data[$key];
+    }
+
+    public function replace(int|string $key, mixed $value): mixed {
+        $previous = $this->require($key);
+        $this->data[$key] = $value;
+
+        return $previous;
+    }
+
+    public function merge(iterable $values, ?callable $resolve = null): self {
+        $result = clone $this;
+
+        foreach ($values as $key => $value) {
+            if ($result->has($key) && $resolve !== null) {
+                $value = $resolve($result->data[$key], $value, $key);
+            }
+
+            $result->data[$key] = $value;
+        }
+
+        return $result;
+    }
+
+    public function mapValues(callable $callback): self {
+        $result = [];
+
+        foreach ($this->data as $key => $value) {
+            $result[$key] = $callback($value, $key);
+        }
+
+        return new self($result);
+    }
+
+    public function filterKeys(callable $callback): self {
+        $result = [];
+
+        foreach ($this->data as $key => $value) {
+            if ($callback($key)) {
+                $result[$key] = $value;
+            }
+        }
+
+        return new self($result);
     }
 }

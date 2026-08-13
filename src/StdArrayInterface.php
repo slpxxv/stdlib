@@ -44,7 +44,7 @@ interface StdArrayInterface extends \ArrayAccess, \Countable, \IteratorAggregate
      * @param callable(TValue, array-key): TValue $callback
      * @return $this
      */
-    public function each(callable $callback): self;
+    public function each(callable $callback): static;
 
     /**
      * Run a filter over a collection.
@@ -52,7 +52,7 @@ interface StdArrayInterface extends \ArrayAccess, \Countable, \IteratorAggregate
      * @param callable(TValue): bool $callback
      * @return $this
      */
-    public function filter(callable $callback): self;
+    public function filter(callable $callback): static;
 
     /**
      * Returns a first item of this array.
