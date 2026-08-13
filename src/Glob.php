@@ -22,7 +22,7 @@ class Glob
     public const GLOB_ONLYDIR = 0x40;
 
     /** @var array<int,int> $flagsMap */
-    public static array $flagsMap = [
+    private const FLAGS_MAP = [
         self::GLOB_MARK => \GLOB_MARK,
         self::GLOB_NOSORT => \GLOB_NOSORT,
         self::GLOB_NOCHECK => \GLOB_NOCHECK,
@@ -48,7 +48,7 @@ class Glob
      * @throws \RuntimeException
      * @throws \InvalidArgumentException
      */
-    public static function glob(string $pattern, int $flags = 0): array {
+    public static function glob(string $pattern, int|GlobOptions $flags = 0): array {
         if (\strlen($pattern) > 4096) {
             throw new \InvalidArgumentException(
                 'Pattern exceeds the maximum allowed length of 4096 characters'
@@ -56,9 +56,10 @@ class Glob
         }
 
         $globFlags = 0;
+        $flags = $flags instanceof GlobOptions ? $flags->flags : $flags;
 
         if ($flags > 0) {
-            foreach (static::$flagsMap as $internal => $flag) {
+            foreach (self::FLAGS_MAP as $internal => $flag) {
                 if (($flags & $internal) > 0) {
                     $globFlags |= $flag;
                 }
