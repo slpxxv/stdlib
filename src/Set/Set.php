@@ -21,6 +21,14 @@ use Slpxxv\Stdlib\StdArray;
  */
 class Set extends StdArray implements SetInterface
 {
+    public function __construct(array $data = []) {
+        parent::__construct([]);
+
+        foreach ($data as $value) {
+            $this->add($value);
+        }
+    }
+
     /**
      * @inheritDoc
      */
@@ -32,7 +40,9 @@ class Set extends StdArray implements SetInterface
      * @inheritDoc
      */
     public function add(mixed $element): void {
-        $this->data[] = $element;
+        if (!$this->contains($element, true)) {
+            $this->data[] = $element;
+        }
     }
 
     /**
@@ -40,5 +50,56 @@ class Set extends StdArray implements SetInterface
      */
     public function contains(mixed $element, bool $strict = false): bool {
         return \in_array($element, $this->data, $strict);
+    }
+
+    public function remove(mixed $element, bool $strict = true): bool {
+        foreach ($this->data as $key => $value) {
+            if ($strict ? $value === $element : $value == $element) {
+                unset($this->data[$key]);
+                $this->data = \array_values($this->data);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function union(SetInterface $other): static {
+        $result = clone $this;
+        foreach ($other as $value) {
+            $result->add($value);
+        }
+        return $result;
+    }
+
+    public function intersect(SetInterface $other): static {
+        return new static(\array_values(\array_filter(
+            $this->data,
+            static fn(mixed $value): bool => $other->contains($value, true),
+        )));
+    }
+
+    public function diff(SetInterface $other): static {
+        return new static(\array_values(\array_filter(
+            $this->data,
+            static fn(mixed $value): bool => !$other->contains($value, true),
+        )));
+    }
+
+    public function symmetricDiff(SetInterface $other): static {
+        return $this->diff($other)->union($other->diff($this));
+    }
+
+    public function isSubsetOf(SetInterface $other): bool {
+        foreach ($this->data as $value) {
+            if (!$other->contains($value, true)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function isSupersetOf(SetInterface $other): bool {
+        return $other->isSubsetOf($this);
     }
 }

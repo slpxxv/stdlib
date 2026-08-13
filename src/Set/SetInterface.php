@@ -36,4 +36,19 @@ interface SetInterface extends Collection
      * @return bool
      */
     public function contains(mixed $element, bool $strict = false): bool;
+
+    /** @param TValue $element */
+    public function remove(mixed $element, bool $strict = true): bool;
+
+    public function union(self $other): static;
+
+    public function intersect(self $other): static;
+
+    public function diff(self $other): static;
+
+    public function symmetricDiff(self $other): static;
+
+    public function isSubsetOf(self $other): bool;
+
+    public function isSupersetOf(self $other): bool;
 }
