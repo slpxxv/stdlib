@@ -13,6 +13,7 @@ namespace Slpxxv\Stdlib\Tests\XML;
 
 use DOMDocument;
 use Slpxxv\Stdlib\XML\DOMDocumentFactory;
+use Slpxxv\Stdlib\XML\Exception\DOMException;
 use Slpxxv\Stdlib\XML\Exception\UnparseableException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
@@ -21,32 +22,41 @@ use PHPUnit\Framework\TestCase;
 class DOMDocumentFactoryTest extends TestCase
 {
     public function testCreateMethodCreatesNewDOMDocumentInstance(): void {
-        $document = DOMDocumentFactory::create();
+        $document = DOMDocumentFactory::create('1.1', 'ISO-8859-1');
 
-        $this->assertInstanceOf(DOMDocument::class, $document);
+        self::assertInstanceOf(DOMDocument::class, $document);
+        self::assertSame('1.1', $document->xmlVersion);
+        self::assertSame('ISO-8859-1', $document->encoding);
     }
 
     public function testFromStringMethodCreatesNewDOMDocumentInstanceFromXMLString(): void {
         $document = DOMDocumentFactory::fromString('<root></root>');
 
-        $this->assertInstanceOf(DOMDocument::class, $document);
+        self::assertInstanceOf(DOMDocument::class, $document);
+        self::assertSame('root', $document->documentElement?->tagName);
     }
 
     public function testFromStringMethodThrowsUnparseableExceptionIfXMLStringIsInvalid(): void {
-        $this->expectException(UnparseableException::class);
+        self::expectException(UnparseableException::class);
         DOMDocumentFactory::fromString('<root></foo>');
+    }
+
+    public function testFromStringRejectsDoctype(): void {
+        self::expectException(DOMException::class);
+        self::expectExceptionMessage('DOCTYPE node is not allowed');
+
+        DOMDocumentFactory::fromString('<!DOCTYPE root><root/>');
     }
 
     public function testFromStringMethodSetsInternalErrorsOfXMLParserToTrueAndRestoresThemToPreviousState(): void {
         \libxml_clear_errors();
 
-        $internalErrors = libxml_use_internal_errors(true);
+        $previousState = libxml_use_internal_errors(false);
         DOMDocumentFactory::fromString('<root></root>');
 
-        $lastError = libxml_get_last_error();
-        \libxml_clear_errors();
-        \libxml_use_internal_errors($internalErrors);
+        $restoredState = libxml_use_internal_errors();
+        libxml_use_internal_errors($previousState);
 
-        self::assertFalse($lastError);
+        self::assertFalse($restoredState);
     }
 }

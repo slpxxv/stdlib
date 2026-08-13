@@ -26,7 +26,8 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
         $stdArray = $stdArray->filter(fn(Foo $foo) => $foo->id === 2);
 
         self::assertCount(1, $stdArray);
-        self::assertEquals($foo2, $stdArray->first());
+        self::assertSame($foo2, $stdArray->first());
+        self::assertCount(2, new StdArray([$foo1, $foo2]));
     }
 
     public function testFirst(): void {
@@ -36,7 +37,7 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
         $stdArray = new StdArray([$foo1, $foo2]);
 
         self::assertSame($foo1, $stdArray->first());
-        self::assertEquals($foo1, $stdArray[0]);
+        self::assertSame($foo1, $stdArray[0]);
         self::assertInstanceOf(Foo::class, $stdArray->first());
     }
 
@@ -100,7 +101,7 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
         });
         // phpcs:enable
 
-        self::assertEquals(2, $it);
+        self::assertSame(2, $it);
     }
 
     public function testReturnsFalseBreakEachLoop(): void {
@@ -115,6 +116,29 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
             return false;
         });
 
-        self::assertEquals(1, $it);
+        self::assertSame(1, $it);
+    }
+
+    public function testArrayAccessAndIteration(): void {
+        $stdArray = new StdArray(['first' => 1]);
+        $stdArray['second'] = 2;
+        $stdArray[] = 3;
+
+        self::assertTrue(isset($stdArray['first']));
+        self::assertSame(2, $stdArray['second']);
+        self::assertSame(['first' => 1, 'second' => 2, 0 => 3], iterator_to_array($stdArray));
+
+        unset($stdArray['first']);
+
+        self::assertFalse(isset($stdArray['first']));
+    }
+
+    public function testFilterReturnsNewCollectionAndDoesNotMutateOriginal(): void {
+        $original = new StdArray([1, 2, 3]);
+        $filtered = $original->filter(static fn(int $value): bool => $value > 1);
+
+        self::assertNotSame($original, $filtered);
+        self::assertSame([1, 2, 3], iterator_to_array($original));
+        self::assertSame([2, 3], iterator_to_array($filtered));
     }
 }

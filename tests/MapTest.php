@@ -12,11 +12,10 @@
 namespace Slpxxv\Stdlib\Tests;
 
 use Slpxxv\Stdlib\Map\Map;
-use Slpxxv\Stdlib\StdArray;
 use Slpxxv\Stdlib\Tests\Fixture\Foo;
 use PHPUnit\Framework\Attributes\CoversClass;
 
-#[CoversClass(StdArray::class)]
+#[CoversClass(Map::class)]
 class MapTest extends \PHPUnit\Framework\TestCase
 {
     public function testKeys(): void {
@@ -25,9 +24,9 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
         $map = new Map([$foo1, $foo2]);
 
-        self::assertCount(2, $map->keys());
-        self::assertEquals($foo1, $map->first());
-        self::assertEquals($foo2, $map->last());
+        self::assertSame([0, 1], $map->keys());
+        self::assertSame($foo1, $map->first());
+        self::assertSame($foo2, $map->last());
     }
 
     public function testPut(): void {
@@ -43,8 +42,8 @@ class MapTest extends \PHPUnit\Framework\TestCase
         $map = new Map();
         $map->put(1, $foo1);
 
-        self::assertEquals($foo1, $map->put(1, $foo2));
-        self::assertEquals($foo2, $map->get(1));
+        self::assertSame($foo1, $map->put(1, $foo2));
+        self::assertSame($foo2, $map->get(1));
     }
 
     public function testRemoveReturnsRemovedValue(): void {
@@ -53,7 +52,7 @@ class MapTest extends \PHPUnit\Framework\TestCase
         $map = new Map();
         $map->put(1, $foo);
 
-        self::assertEquals($foo, $map->remove(1));
+        self::assertSame($foo, $map->remove(1));
         self::assertNull($map->get(1));
     }
 
@@ -61,13 +60,24 @@ class MapTest extends \PHPUnit\Framework\TestCase
         $foo = new Foo(1, 'foo1');
         $map = new Map([$foo]);
 
-        self::assertEquals($foo, $map->get(0));
+        self::assertSame($foo, $map->get(0));
     }
 
     public function testGetReturnsDefaultValueIfNotFound(): void {
         $foo = new Foo(1, 'foo1');
         $map = new Map([$foo]);
 
-        self::assertEquals($foo, $map->get(2, $foo));
+        self::assertSame($foo, $map->get(2, $foo));
+    }
+
+    public function testArrayAppendWithoutKeyIsRejected(): void {
+        $map = new Map();
+
+        self::expectException(\InvalidArgumentException::class);
+        $map[] = 'value';
+    }
+
+    public function testRemoveMissingKeyReturnsNull(): void {
+        self::assertNull((new Map())->remove('missing'));
     }
 }

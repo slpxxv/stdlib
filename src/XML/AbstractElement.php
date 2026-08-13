@@ -41,7 +41,7 @@ abstract class AbstractElement
      *
      * @throws \DOMException If an error occurs while creating the element.
      */
-    abstract public function toXML(\DOMElement $parent = null): \DOMElement;
+    abstract public function toXML(?\DOMElement $parent = null): \DOMElement;
 
     /**
      * Coverts the given XML into an element instance.
@@ -95,10 +95,10 @@ abstract class AbstractElement
      */
     public static function getOptionalAttribute(\DOMElement $xml, string $attribute, ?string $default = null): ?string {
         if ($xml->hasAttribute($attribute)) {
-            return $default;
+            return $xml->getAttribute($attribute);
         }
 
-        return $xml->getAttribute($attribute);
+        return $default;
     }
 
     /**
@@ -137,7 +137,7 @@ abstract class AbstractElement
      *
      * @throws \DOMException If an error occurs while creating the element.
      */
-    protected function createElement(\DOMElement $parent = null): \DOMElement {
+    protected function createElement(?\DOMElement $parent = null): \DOMElement {
         $namespace = static::getNamespaceURI();
         $qualifiedName = $this->getQualifiedName();
 

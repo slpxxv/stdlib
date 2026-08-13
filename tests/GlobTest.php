@@ -19,20 +19,20 @@ class GlobTest extends \PHPUnit\Framework\TestCase
 {
     public function testNonMatchingGlobReturnsEmptyArray(): void {
         $results = Glob::glob(
-            '/root/{,*.}.php',
+            __DIR__ . '/Fixture/does-not-exist-*.php',
             Glob::GLOB_BRACE,
         );
 
-        self::assertEquals([], $results);
+        self::assertSame([], $results);
     }
 
     public function testGlobWithFlags(): void {
-        $pattern = '*.php';
+        $pattern = __DIR__ . '/*.php';
         $expected = \glob($pattern, \GLOB_NOSORT);
 
         $result = Glob::glob($pattern, Glob::GLOB_NOSORT);
 
-        self::assertEquals($expected, $result);
+        self::assertSame($expected, $result);
     }
 
     public function testGlobWithInvalidPattern(): void {

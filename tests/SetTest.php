@@ -24,7 +24,7 @@ class SetTest extends \PHPUnit\Framework\TestCase
 
         $set = new Set([$foo1, $foo2]);
 
-        self::assertEquals([$foo1, $foo2], $set->all());
+        self::assertSame([$foo1, $foo2], $set->all());
         self::assertCount(2, $set->all());
     }
 
@@ -34,7 +34,7 @@ class SetTest extends \PHPUnit\Framework\TestCase
         $set = new Set();
         $set->add($foo1);
 
-        self::assertEquals([$foo1], $set->all());
+        self::assertSame([$foo1], $set->all());
         self::assertSame($foo1, $set->first());
     }
 
@@ -47,5 +47,15 @@ class SetTest extends \PHPUnit\Framework\TestCase
         self::assertTrue($set->contains($foo1));
         self::assertTrue($set->contains($foo2));
         self::assertFalse($set->contains(new Foo(3, 'foo3')));
+    }
+
+    public function testContainsCanUseStrictComparison(): void {
+        $value = new Foo(1, 'foo');
+        $equalValue = new Foo(1, 'foo');
+        $set = new Set([$value]);
+
+        self::assertTrue($set->contains($equalValue));
+        self::assertFalse($set->contains($equalValue, true));
+        self::assertTrue($set->contains($value, true));
     }
 }
