@@ -33,6 +33,11 @@ interface StdArrayInterface extends \ArrayAccess, \Countable, \IteratorAggregate
      */
     public function empty(): bool;
 
+    public function isEmpty(): bool;
+
+    /** @return array<array-key, TValue> */
+    public function toArray(): array;
+
     /**
      * Execute callback over an array.
      *
