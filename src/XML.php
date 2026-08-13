@@ -11,6 +11,9 @@
 
 namespace Slpxxv\Stdlib;
 
+use Slpxxv\Stdlib\XML\CanonicalizationAlgorithm;
+use Slpxxv\Stdlib\XML\XmlCanonicalizer;
+
 class XML
 {
     /**
@@ -33,6 +36,11 @@ class XML
         ?array $xpaths = null,
         ?array $prefixes = null
     ): string {
+        $algorithm = CanonicalizationAlgorithm::tryFrom($c14alg);
+        if ($algorithm !== null) {
+            return XmlCanonicalizer::canonicalize($element, $algorithm, $xpaths, $prefixes);
+        }
+
         $exclusive = match ($c14alg) {
             'http://www.w3.org/2001/10/xml-exc-c14n#',
             'http://www.w3.org/2001/10/xml-exc-c14n#WithComments' => true,

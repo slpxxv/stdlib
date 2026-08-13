@@ -34,34 +34,31 @@ final class DOMDocumentFactory
         $internalErrors = \libxml_use_internal_errors(true);
         \libxml_clear_errors();
 
-        $document = self::create();
-
-        if ($options === null) {
-            $options = LIBXML_NONET | LIBXML_PARSEHUGE | LIBXML_NSCLEAN;
-            if (\defined('LIBXML_COMPACT')) {
-                $options |= LIBXML_COMPACT;
+        try {
+            $document = self::create();
+            if ($options === null) {
+                $options = LIBXML_NONET | LIBXML_PARSEHUGE | LIBXML_NSCLEAN;
+                if (\defined('LIBXML_COMPACT')) {
+                    $options |= LIBXML_COMPACT;
+                }
             }
-        }
 
-        $result = $document->loadXML($xml, $options);
-        \libxml_use_internal_errors($internalErrors);
-
-        $error = \libxml_get_last_error();
-        \libxml_clear_errors();
-
-        if (!$result && $error !== false) {
-            throw new UnparseableException($error);
-        }
-
-        foreach ($document->childNodes as $child) {
-            if ($child->nodeType === XML_DOCUMENT_TYPE_NODE) {
-                throw new DOMException(
-                    'DOCTYPE node is not allowed in XML documents.'
-                );
+            $result = $document->loadXML($xml, $options);
+            $error = \libxml_get_last_error();
+            if (!$result) {
+                if ($error !== false) {
+                    throw new UnparseableException($error);
+                }
+                throw new DOMException('Unable to parse XML document.');
             }
+            if ($document->doctype !== null) {
+                throw new DOMException('DOCTYPE node is not allowed in XML documents.');
+            }
+            return $document;
+        } finally {
+            \libxml_clear_errors();
+            \libxml_use_internal_errors($internalErrors);
         }
-
-        return $document;
     }
 
     /**
