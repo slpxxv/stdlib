@@ -1,23 +1,23 @@
 <?php
 
 /*
- * This file is part of the nuldark/stdlib.
+ * This file is part of the slpxxv/stdlib.
  *
- * Copyright (C) 2023-2024 Dominik Szamburski
+ * Copyright (C) 2023-2026 Dominik Szamburski
  *
  * This software may be modified and distributed under the terms
  * of the MIT license. See the LICENSE.md file for details.
  */
 
-namespace Nuldark\Stdlib\Map;
+namespace Slpxxv\Stdlib\Map;
 
-use Nuldark\Stdlib\Collection;
+use Slpxxv\Stdlib\Collection;
 
 /**
  * @template TKey of array-key
  * @template TValue
  *
- * @extends \Nuldark\Stdlib\Collection<TValue>
+ * @extends \Slpxxv\Stdlib\Collection<TValue>
  */
 interface MapInterface extends Collection
 {

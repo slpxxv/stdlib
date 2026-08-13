@@ -1,24 +1,24 @@
 <?php
 
 /*
- * This file is part of the nuldark/stdlib.
+ * This file is part of the slpxxv/stdlib.
  *
- * Copyright (C) 2023-2024 Dominik Szamburski
+ * Copyright (C) 2023-2026 Dominik Szamburski
  *
  * This software may be modified and distributed under the terms
  * of the MIT license. See the LICENSE.md file for details.
  */
 
-namespace Nuldark\Stdlib\Map;
+namespace Slpxxv\Stdlib\Map;
 
-use Nuldark\Stdlib\StdArray;
+use Slpxxv\Stdlib\StdArray;
 
 /**
  * @template TKey of array-key
  * @template TValue
  *
- * @extends \Nuldark\Stdlib\StdArray<TValue>
- * @implements \Nuldark\Stdlib\Map\MapInterface<TKey, TValue>
+ * @extends \Slpxxv\Stdlib\StdArray<TValue>
+ * @implements \Slpxxv\Stdlib\Map\MapInterface<TKey, TValue>
  */
 class Map extends StdArray implements MapInterface
 {

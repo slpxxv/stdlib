@@ -1,18 +1,18 @@
 <?php
 
 /*
- * This file is part of the nuldark/stdlib.
+ * This file is part of the slpxxv/stdlib.
  *
- * Copyright (C) 2023 Dominik Szamburski
+ * Copyright (C) 2023-2026 Dominik Szamburski
  *
  * This software may be modified and distributed under the terms
  * of the MIT license. See the LICENSE.md file for details.
  */
 
-namespace Nuldark\Stdlib\XML;
+namespace Slpxxv\Stdlib\XML;
 
-use Nuldark\Stdlib\XML\Exception\DOMException;
-use Nuldark\Stdlib\XML\Exception\UnparseableException;
+use Slpxxv\Stdlib\XML\Exception\DOMException;
+use Slpxxv\Stdlib\XML\Exception\UnparseableException;
 
 final class DOMDocumentFactory
 {
@@ -27,8 +27,8 @@ final class DOMDocumentFactory
      * @return \DOMDocument
      *  Returns the new DOMDocument instance.
      *
-     * @throws \Nuldark\Stdlib\XML\Exception\DOMException If an error occurs while creating the DOMDocument.
-     * @throws \Nuldark\Stdlib\XML\Exception\UnparseableException If the XML string is not valid.
+     * @throws \Slpxxv\Stdlib\XML\Exception\DOMException If an error occurs while creating the DOMDocument.
+     * @throws \Slpxxv\Stdlib\XML\Exception\UnparseableException If the XML string is not valid.
      */
     public static function fromString(string $xml, ?int $options = null): \DOMDocument {
         $internalErrors = \libxml_use_internal_errors(true);

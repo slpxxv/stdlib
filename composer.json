@@ -1,5 +1,5 @@
 {
-    "name": "nuldark/stdlib",
+    "name": "slpxxv/stdlib",
     "description": "An extension to the Standard PHP Library (SPL), introducing abstract data types like stacks, maps, and hash maps. Enjoy the benefits of class-based functions in PHP with an intuitive and object-oriented API.",
     "license": "MIT",
     "type": "project",
@@ -17,12 +17,12 @@
     "minimum-stability": "dev",
     "autoload": {
         "psr-4": {
-            "Nuldark\\Stdlib\\": "src/"
+            "Slpxxv\\Stdlib\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Nuldark\\Stdlib\\Tests\\": "tests/"
+            "Slpxxv\\Stdlib\\Tests\\": "tests/"
         }
     },
     "config": {

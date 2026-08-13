@@ -1,6 +1,6 @@
 <?php
 
-namespace Nuldark\Stdlib\Tests\Fixture;
+namespace Slpxxv\Stdlib\Tests\Fixture;
 
 class Foo
 {

@@ -1,13 +1,13 @@
 <?php
 
-namespace Nuldark\Stdlib\Set;
+namespace Slpxxv\Stdlib\Set;
 
-use Nuldark\Stdlib\Collection;
+use Slpxxv\Stdlib\Collection;
 
 /**
  * @template TValue
  *
- * @extends \Nuldark\Stdlib\Collection<TValue>
+ * @extends \Slpxxv\Stdlib\Collection<TValue>
  */
 interface SetInterface extends Collection
 {

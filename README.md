@@ -1,4 +1,4 @@
-# nuldark/stdlib
+# slpxxv/stdlib
 
 **StdLib** is an extension to the Standard PHP Library (SPL), introducing abstract data types like
 stacks, maps, and hash maps. Enjoy the benefits of class-based functions in PHP with an intuitive and object-oriented API.
@@ -13,10 +13,9 @@ stacks, maps, and hash maps. Enjoy the benefits of class-based functions in PHP 
 Install the Standard Library for PHP using [Composer](https://getcomposer.org/):
 
 ```bash
-composer require nuldark/stdlib
+composer require slpxxv/stdlib
 ```
 
 ## License
 
 The MIT License (MIT). Please see [License](LICENSE.md) for more information.
-
