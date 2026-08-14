@@ -139,9 +139,6 @@ phive install infection
 The repository includes `.editorconfig`, `rector.php` and `infection.json5`, so
 editors and tools use the same project settings locally and in CI.
 
-See [UPGRADE.md](UPGRADE.md) for behavior changes and
-[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the architectural roadmap.
-
 ## License
 
 The MIT License (MIT). Please see [License](LICENSE.md) for more information.
