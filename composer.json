@@ -35,7 +35,7 @@
     "scripts": {
         "lint-check": "phpcs",
         "lint-fix": "phpcbf",
-        "static-analysis": "psalm --stats",
+        "static-analysis": "psalm --no-cache --stats --threads=1",
         "test": "phpunit --colors=always",
         "test-coverage": "phpunit --coverage-text --coverage-clover=build/coverage.xml",
         "check": [
