@@ -17,8 +17,6 @@ trait CanonicalizableElementTrait
 {
     /**
      * Gets an XML element.
-     *
-     * @return \DOMElement
      */
     abstract public function getXML(): \DOMElement;
 
@@ -31,8 +29,6 @@ trait CanonicalizableElementTrait
      *  An array of xpaths to filter the nodes.
      * @param string[]|null $prefixes
      *  An array of namespaces to filter the nodes.
-     *
-     * @return string
      */
     public function canonicalize(string $c14alg, ?array $xpaths = null, ?array $prefixes = null): string {
         return XML::canonicalizeData($this->getXML(), $c14alg, $xpaths, $prefixes);

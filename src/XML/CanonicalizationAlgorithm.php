@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Slpxxv\Stdlib\XML;
 
 enum CanonicalizationAlgorithm: string

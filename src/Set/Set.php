@@ -25,7 +25,7 @@ class Set extends StdArray implements SetInterface
 {
     /** @param array<array-key, TValue> $data */
     public function __construct(array $data = []) {
-        parent::__construct([]);
+        parent::__construct();
 
         foreach ($data as $value) {
             $this->add($value);

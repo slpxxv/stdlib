@@ -13,7 +13,7 @@ use Slpxxv\Stdlib\Tests\XML\Fixture\TestElement;
 final class AbstractElementTest extends TestCase
 {
     public function testReadsRequiredAndOptionalAttributes(): void {
-        $element = self::element('<root required="value"/>');
+        $element = $this->element('<root required="value"/>');
 
         self::assertSame('value', TestElement::getAttribute($element, 'required'));
         self::assertSame('value', TestElement::getOptionalAttribute($element, 'required', 'default'));
@@ -25,10 +25,10 @@ final class AbstractElementTest extends TestCase
         self::expectException(MissingAttributeException::class);
         self::expectExceptionMessage("Attribute 'missing' was missing.");
 
-        TestElement::getAttribute(self::element('<root/>'), 'missing');
+        TestElement::getAttribute($this->element('<root/>'), 'missing');
     }
 
-    private static function element(string $xml): \DOMElement {
+    private function element(string $xml): \DOMElement {
         $document = new DOMDocument();
         $document->loadXML($xml);
 

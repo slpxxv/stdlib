@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the slpxxv/stdlib.
  *
@@ -8,7 +10,6 @@
  * This software may be modified and distributed under the terms
  * of the MIT license. See the LICENSE.md file for details.
  */
-
 namespace Slpxxv\Stdlib\XML;
 
 use Slpxxv\Stdlib\XML\Exception\DOMException;
@@ -51,7 +52,7 @@ final class DOMDocumentFactory
                 }
                 throw new DOMException('Unable to parse XML document.');
             }
-            if ($document->doctype !== null) {
+            if ($document->doctype instanceof \DOMDocumentType) {
                 throw new DOMException('DOCTYPE node is not allowed in XML documents.');
             }
             return $document;

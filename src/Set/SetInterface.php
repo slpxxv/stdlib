@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Slpxxv\Stdlib\Set;
 
 use Slpxxv\Stdlib\Collection;
@@ -22,7 +24,6 @@ interface SetInterface extends Collection
      * Adds specify element to the collection.
      *
      * @param TValue $element
-     * @return void
      *
      */
     public function add(mixed $element): void;
@@ -31,9 +32,7 @@ interface SetInterface extends Collection
      * Returns `true` if collection contains specify element.
      *
      * @param TValue $element
-     * @param bool $strict
      *
-     * @return bool
      */
     public function contains(mixed $element, bool $strict = false): bool;
 

@@ -27,8 +27,6 @@ class XML
      *  An array of xpaths to filter the nodes.
      * @param string[]|null $prefixes
      *  An array of namespaces to filter the nodes.
-     *
-     * @return string
      */
     public static function canonicalizeData(
         \DOMElement $element,
@@ -70,7 +68,7 @@ class XML
                 $current = $ref;
             }
 
-            if ($ref === null) {
+            if (!$ref instanceof \DOMElement) {
                 $element = $element->ownerDocument;
             }
         }

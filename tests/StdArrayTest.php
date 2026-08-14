@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the slpxxv/stdlib.
  *
@@ -8,7 +10,6 @@
  * This software may be modified and distributed under the terms
  * of the MIT license. See the LICENSE.md file for details.
  */
-
 namespace Slpxxv\Stdlib\Tests;
 
 use Slpxxv\Stdlib\StdArray;
@@ -23,7 +24,7 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
         $foo2 = new Foo(2, 'foo2');
 
         $stdArray = new StdArray([$foo1, $foo2]);
-        $stdArray = $stdArray->filter(fn(Foo $foo) => $foo->id === 2);
+        $stdArray = $stdArray->filter(fn(Foo $foo): bool => $foo->id === 2);
 
         self::assertCount(1, $stdArray);
         self::assertSame($foo2, $stdArray->first());
@@ -96,7 +97,7 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
 
         $stdArray = new StdArray([$foo1, $foo2]);
         // phpcs:disable Generic.CodeAnalysis.UnusedFunctionParameter.Found
-        $stdArray->each(function (Foo $foo) use (&$it) {
+        $stdArray->each(function (Foo $foo) use (&$it): void {
             $it++;
         });
         // phpcs:enable

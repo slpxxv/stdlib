@@ -18,15 +18,11 @@ abstract class AbstractElement
 {
     /**
      * Gets a prefix for this element.
-     *
-     * @return null|string
      */
     abstract protected static function getNamespacePrefix(): ?string;
 
     /**
      * Gets a namespace URI for the element.
-     *
-     * @return string
      */
     abstract protected static function getNamespaceURI(): string;
 
@@ -118,7 +114,7 @@ abstract class AbstractElement
                 continue;
             }
 
-            if ($child->localName === static::getTagName() && $child->namespaceURI === static::getNamespaceURI()) {
+            if ($child->localName === self::getTagName() && $child->namespaceURI === static::getNamespaceURI()) {
                 $classes[] = static::fromXML($child);
             }
         }
@@ -141,7 +137,7 @@ abstract class AbstractElement
         $namespace = static::getNamespaceURI();
         $qualifiedName = $this->getQualifiedName();
 
-        if ($parent === null) {
+        if (!$parent instanceof \DOMElement) {
             $parent = new \DOMDocument('1.0', 'UTF-8');
             $e = $parent->createElementNS($namespace, $qualifiedName);
         } else {
@@ -161,7 +157,7 @@ abstract class AbstractElement
      */
     private function getQualifiedName(): string {
         $prefix = static::getNamespacePrefix();
-        $qualifiedName = static::getTagName();
+        $qualifiedName = self::getTagName();
 
         return $prefix !== null ? ($prefix . ':' . $qualifiedName) : $qualifiedName;
     }
