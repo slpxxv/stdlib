@@ -16,6 +16,9 @@ composer.lock
 /.github/vendor/*
 
 .phpunit.cache/
+.infection.cache/
+.rector.cache/
+/build/
 phpunit.xml
 .phpstan.cache/
 phpstan.neon

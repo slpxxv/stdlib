@@ -11,6 +11,7 @@
     "require-dev": {
         "charonlab/coding-standard": "^1.2",
         "phpunit/phpunit": "^10.5 || ^11.5",
+        "rector/rector": "^2.0",
         "roave/security-advisories": "dev-latest",
         "vimeo/psalm": "^5.26 || ^6.0"
     },
@@ -33,8 +34,15 @@
     },
     "prefer-stable": true,
     "scripts": {
+        "analyse": "@static-analysis",
+        "cs:check": "@lint-check",
+        "cs:fix": "@lint-fix",
         "lint-check": "phpcs",
         "lint-fix": "phpcbf",
+        "mutation": "infection --configuration=infection.json5 --threads=max --min-msi=80 --min-covered-msi=90",
+        "refactor": "rector process --debug --no-progress-bar",
+        "refactor:check": "rector process --dry-run --debug --no-progress-bar",
+        "security:check": "composer audit --abandoned=fail --ignore-unreachable",
         "static-analysis": "psalm --no-cache --stats --threads=1",
         "test": "phpunit --colors=always",
         "test-coverage": "phpunit --coverage-text --coverage-clover=build/coverage.xml",
@@ -42,6 +50,11 @@
             "@lint-check",
             "@static-analysis",
             "@test"
+        ],
+        "check:all": [
+            "@check",
+            "@refactor:check",
+            "@security:check"
         ]
     }
 }

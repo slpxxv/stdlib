@@ -111,6 +111,34 @@ composer install
 composer check
 ```
 
+Development commands:
+
+```bash
+composer cs:check         # coding standard
+composer cs:fix           # automatically fix formatting
+composer analyse          # Psalm level 1
+composer test             # PHPUnit
+composer test-coverage    # coverage report in build/
+composer refactor:check   # Rector dry run
+composer refactor         # apply Rector refactorings
+composer security:check   # Composer security audit
+composer check:all        # all non-mutating checks
+composer mutation         # Infection mutation tests
+```
+
+Rector is installed with project dependencies. Infection should be installed as
+an isolated PHAR or global tool because Composer releases compatible with PHP 8.1
+conflict with the parser versions required by the current PHPUnit and Psalm. The
+official Infection PHAR is the recommended distribution:
+
+```bash
+phive install infection
+# or install the verified infection.phar and expose it as `infection`
+```
+
+The repository includes `.editorconfig`, `rector.php` and `infection.json5`, so
+editors and tools use the same project settings locally and in CI.
+
 See [UPGRADE.md](UPGRADE.md) for behavior changes and
 [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the architectural roadmap.
 

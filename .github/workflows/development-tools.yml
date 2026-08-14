@@ -1,0 +1,63 @@
+name: "Development Tools"
+
+on:
+  pull_request:
+    branches:
+      - "*.x"
+    paths:
+      - composer.*
+      - rector.php
+      - infection.json5
+      - src/**
+      - tests/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rector:
+    name: Rector dry run
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          coverage: none
+          php-version: '8.4'
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@v3
+
+      - name: Check automated refactorings
+        run: composer refactor:check
+
+  mutation-testing:
+    name: Mutation testing
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          coverage: xdebug
+          php-version: '8.4'
+          tools: infection
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@v3
+
+      - name: Run mutation tests
+        run: composer mutation

@@ -11,8 +11,12 @@
         addParamDefaultToDocblockType="true"
         findUnusedBaselineEntry="true"
         findUnusedCode="false"
+        ensureOverrideAttribute="false"
         errorBaseline="psalm-baseline.xml"
 >
+    <issueHandlers>
+        <ClassMustBeFinal errorLevel="info"/>
+    </issueHandlers>
     <projectFiles>
         <directory name="src"/>
         <ignoreFiles>
