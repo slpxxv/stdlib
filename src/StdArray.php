@@ -16,6 +16,7 @@ namespace Slpxxv\Stdlib;
  *
  * @implements \Slpxxv\Stdlib\StdArrayInterface<TValue>
  * @extends \Slpxxv\Stdlib\ArrayCollection<array-key, TValue>
+ * @psalm-suppress MethodSignatureMismatch
  */
 class StdArray extends ArrayCollection implements StdArrayInterface
 {

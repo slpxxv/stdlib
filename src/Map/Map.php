@@ -20,10 +20,14 @@ use Slpxxv\Stdlib\Exception\KeyNotFoundException;
  *
  * @extends \Slpxxv\Stdlib\StdArray<TValue>
  * @implements \Slpxxv\Stdlib\Map\MapInterface<TKey, TValue>
+ * @psalm-suppress MethodSignatureMismatch
  */
 class Map extends StdArray implements MapInterface
 {
-    /** @var array<TKey, TValue> */
+    /**
+     * @var array<TKey, TValue>
+     * @psalm-suppress NonInvariantDocblockPropertyType
+     */
     protected array $data = [];
 
     /**
@@ -95,6 +99,11 @@ class Map extends StdArray implements MapInterface
         }
     }
 
+    /**
+     * @param TKey $key
+     * @param TValue $value
+     * @return TValue
+     */
     public function putIfAbsent(int|string $key, mixed $value): mixed {
         if (!$this->has($key)) {
             $this->data[$key] = $value;
@@ -103,6 +112,11 @@ class Map extends StdArray implements MapInterface
         return $this->data[$key];
     }
 
+    /**
+     * @param TKey $key
+     * @param TValue $value
+     * @return TValue
+     */
     public function replace(int|string $key, mixed $value): mixed {
         $previous = $this->require($key);
         $this->data[$key] = $value;
@@ -110,6 +124,11 @@ class Map extends StdArray implements MapInterface
         return $previous;
     }
 
+    /**
+     * @param iterable<TKey, TValue> $values
+     * @param null|callable(TValue, TValue, TKey): TValue $resolve
+     * @return self<TKey, TValue>
+     */
     public function merge(iterable $values, ?callable $resolve = null): self {
         $result = clone $this;
 
@@ -124,7 +143,14 @@ class Map extends StdArray implements MapInterface
         return $result;
     }
 
+    /**
+     * @template TOutput
+     * @param callable(TValue, TKey): TOutput $callback
+     * @return self<TKey, TOutput>
+     * @psalm-suppress MixedReturnTypeCoercion
+     */
     public function mapValues(callable $callback): self {
+        /** @var array<TKey, TOutput> $result */
         $result = [];
 
         foreach ($this->data as $key => $value) {
@@ -134,7 +160,13 @@ class Map extends StdArray implements MapInterface
         return new self($result);
     }
 
+    /**
+     * @param callable(TKey): bool $callback
+     * @return self<TKey, TValue>
+     * @psalm-suppress MixedReturnTypeCoercion
+     */
     public function filterKeys(callable $callback): self {
+        /** @var array<TKey, TValue> $result */
         $result = [];
 
         foreach ($this->data as $key => $value) {

@@ -25,6 +25,7 @@ class ArrayCollection implements CollectionInterface
      * @return static<TInputKey, TInputValue>
      */
     public static function fromIterable(iterable $items): static {
+        /** @psalm-suppress UnsafeGenericInstantiation */
         return new static(is_array($items) ? $items : iterator_to_array($items));
     }
 
@@ -89,7 +90,6 @@ class ArrayCollection implements CollectionInterface
 
     /**
      * @param callable(TValue, TKey): mixed $callback
-     * @return $this
      */
     public function each(callable $callback): static {
         foreach ($this->data as $key => $item) {
@@ -103,16 +103,15 @@ class ArrayCollection implements CollectionInterface
 
     /**
      * @param callable(TValue, TKey): bool $callback
-     * @return static
      */
     public function filter(callable $callback): static {
+        /** @psalm-suppress UnsafeGenericInstantiation */
         return new static(array_filter($this->data, $callback, ARRAY_FILTER_USE_BOTH));
     }
 
     /**
      * @template TOutput
      * @param callable(TValue, TKey): TOutput $callback
-     * @return static
      */
     public function map(callable $callback): static {
         $result = [];
@@ -121,6 +120,7 @@ class ArrayCollection implements CollectionInterface
             $result[$key] = $callback($value, $key);
         }
 
+        /** @psalm-suppress UnsafeGenericInstantiation */
         return new static($result);
     }
 
@@ -140,8 +140,8 @@ class ArrayCollection implements CollectionInterface
         return $accumulator;
     }
 
-    /** @return static */
     public function values(): static {
+        /** @psalm-suppress UnsafeGenericInstantiation */
         return new static(array_values($this->data));
     }
 

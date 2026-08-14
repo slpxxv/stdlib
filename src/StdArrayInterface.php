@@ -42,17 +42,15 @@ interface StdArrayInterface extends \ArrayAccess, \Countable, \IteratorAggregate
      * Execute callback over an array.
      *
      * @param callable(TValue, array-key): TValue $callback
-     * @return $this
      */
-    public function each(callable $callback): static;
+    public function each(callable $callback): ArrayCollection;
 
     /**
      * Run a filter over a collection.
      *
      * @param callable(TValue, array-key): bool $callback
-     * @return $this
      */
-    public function filter(callable $callback): static;
+    public function filter(callable $callback): ArrayCollection;
 
     /**
      * Returns a first item of this array.

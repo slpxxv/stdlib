@@ -19,6 +19,7 @@ use Slpxxv\Stdlib\StdArray;
  * @extends \Slpxxv\Stdlib\StdArray<TValue>
  * @implements \Slpxxv\Stdlib\Set\SetInterface<TValue>
  * @psalm-consistent-constructor
+ * @psalm-suppress MethodSignatureMismatch
  */
 class Set extends StdArray implements SetInterface
 {
@@ -75,6 +76,7 @@ class Set extends StdArray implements SetInterface
     }
 
     public function intersect(SetInterface $other): static {
+        /** @psalm-suppress UnsafeGenericInstantiation */
         return new static(\array_values(\array_filter(
             $this->data,
             static fn(mixed $value): bool => $other->contains($value, true),
@@ -82,6 +84,7 @@ class Set extends StdArray implements SetInterface
     }
 
     public function diff(SetInterface $other): static {
+        /** @psalm-suppress UnsafeGenericInstantiation */
         return new static(\array_values(\array_filter(
             $this->data,
             static fn(mixed $value): bool => !$other->contains($value, true),
