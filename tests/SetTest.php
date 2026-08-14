@@ -58,4 +58,25 @@ class SetTest extends \PHPUnit\Framework\TestCase
         self::assertFalse($set->contains($equalValue, true));
         self::assertTrue($set->contains($value, true));
     }
+
+    public function testDuplicatesAreIgnored(): void {
+        $set = new Set([1, 1, 2]);
+        $set->add(2);
+
+        self::assertSame([1, 2], $set->all());
+    }
+
+    public function testSetOperations(): void {
+        $left = new Set([1, 2]);
+        $right = new Set([2, 3]);
+
+        self::assertSame([1, 2, 3], $left->union($right)->all());
+        self::assertSame([2], $left->intersect($right)->all());
+        self::assertSame([1], $left->diff($right)->all());
+        self::assertSame([1, 3], $left->symmetricDiff($right)->all());
+        self::assertTrue((new Set([1]))->isSubsetOf($left));
+        self::assertTrue($left->isSupersetOf(new Set([1])));
+        self::assertTrue($left->remove(1));
+        self::assertFalse($left->remove(99));
+    }
 }

@@ -28,8 +28,7 @@ final class LazySequence implements \IteratorAggregate
     private readonly \Closure $factory;
 
     /** @param callable(): iterable<TKey, TValue> $factory */
-    public function __construct(callable $factory)
-    {
+    public function __construct(callable $factory) {
         $this->factory = \Closure::fromCallable($factory);
     }
 
@@ -40,8 +39,7 @@ final class LazySequence implements \IteratorAggregate
      * @param iterable<TInputKey, TInputValue> $items
      * @return self<TInputKey, TInputValue>
      */
-    public static function fromIterable(iterable $items): self
-    {
+    public static function fromIterable(iterable $items): self {
         if ($items instanceof \Iterator) {
             throw new \InvalidArgumentException(
                 'A bare Iterator may not be repeatable; pass a factory callable instead.'
@@ -52,8 +50,7 @@ final class LazySequence implements \IteratorAggregate
     }
 
     /** @return \Traversable<TKey, TValue> */
-    public function getIterator(): \Traversable
-    {
+    public function getIterator(): \Traversable {
         yield from ($this->factory)();
     }
 
@@ -62,8 +59,7 @@ final class LazySequence implements \IteratorAggregate
      * @param callable(TValue, TKey): TOutput $callback
      * @return self<TKey, TOutput>
      */
-    public function map(callable $callback): self
-    {
+    public function map(callable $callback): self {
         return new self(function () use ($callback): iterable {
             foreach ($this as $key => $value) {
                 yield $key => $callback($value, $key);
@@ -75,8 +71,7 @@ final class LazySequence implements \IteratorAggregate
      * @param callable(TValue, TKey): bool $predicate
      * @return self<TKey, TValue>
      */
-    public function filter(callable $predicate): self
-    {
+    public function filter(callable $predicate): self {
         return new self(function () use ($predicate): iterable {
             foreach ($this as $key => $value) {
                 if ($predicate($value, $key)) {
@@ -87,8 +82,7 @@ final class LazySequence implements \IteratorAggregate
     }
 
     /** @return self<TKey, TValue> */
-    public function take(int $limit): self
-    {
+    public function take(int $limit): self {
         if ($limit < 0) {
             throw new \InvalidArgumentException('The limit must be greater than or equal to zero.');
         }
@@ -98,21 +92,20 @@ final class LazySequence implements \IteratorAggregate
                 return;
             }
 
-            $consumed = 0;
+            $yielded = 0;
 
             foreach ($this as $key => $value) {
-                if ($consumed++ >= $limit) {
+                yield $key => $value;
+
+                if (++$yielded === $limit) {
                     break;
                 }
-
-                yield $key => $value;
             }
         });
     }
 
     /** @return array<TKey, TValue> */
-    public function toArray(): array
-    {
+    public function toArray(): array {
         return iterator_to_array($this);
     }
 }

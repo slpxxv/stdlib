@@ -15,6 +15,7 @@ namespace Slpxxv\Stdlib;
  * @template TValue
  *
  * @implements \Slpxxv\Stdlib\StdArrayInterface<TValue>
+ * @extends \Slpxxv\Stdlib\ArrayCollection<array-key, TValue>
  */
 class StdArray extends ArrayCollection implements StdArrayInterface
 {

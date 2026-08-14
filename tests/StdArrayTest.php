@@ -139,6 +139,6 @@ class StdArrayTest extends \PHPUnit\Framework\TestCase
 
         self::assertNotSame($original, $filtered);
         self::assertSame([1, 2, 3], iterator_to_array($original));
-        self::assertSame([2, 3], iterator_to_array($filtered));
+        self::assertSame([1 => 2, 2 => 3], iterator_to_array($filtered));
     }
 }

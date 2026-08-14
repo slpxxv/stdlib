@@ -7,6 +7,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Slpxxv\Stdlib\XML\AbstractElement;
 use Slpxxv\Stdlib\XML\Exception\MissingAttributeException;
+use Slpxxv\Stdlib\Tests\XML\Fixture\TestElement;
 
 #[CoversClass(AbstractElement::class)]
 final class AbstractElementTest extends TestCase
@@ -32,20 +33,5 @@ final class AbstractElementTest extends TestCase
         $document->loadXML($xml);
 
         return $document->documentElement;
-    }
-}
-
-final class TestElement extends AbstractElement
-{
-    protected static function getNamespacePrefix(): ?string {
-        return null;
-    }
-
-    protected static function getNamespaceURI(): string {
-        return 'urn:test';
-    }
-
-    public function toXML(?\DOMElement $parent = null): \DOMElement {
-        throw new \LogicException('Not needed by this test.');
     }
 }

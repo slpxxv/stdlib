@@ -13,6 +13,7 @@ namespace Slpxxv\Stdlib\Tests;
 
 use Slpxxv\Stdlib\Map\Map;
 use Slpxxv\Stdlib\Tests\Fixture\Foo;
+use Slpxxv\Stdlib\Exception\KeyNotFoundException;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(Map::class)]
@@ -79,5 +80,29 @@ class MapTest extends \PHPUnit\Framework\TestCase
 
     public function testRemoveMissingKeyReturnsNull(): void {
         self::assertNull((new Map())->remove('missing'));
+    }
+
+    public function testNullValueIsDifferentFromMissingKey(): void {
+        $map = new Map(['present' => null]);
+
+        self::assertTrue($map->has('present'));
+        self::assertNull($map->require('present'));
+        self::assertSame('fallback', $map->get('missing', 'fallback'));
+    }
+
+    public function testRequireThrowsForMissingKey(): void {
+        self::expectException(KeyNotFoundException::class);
+        (new Map())->require('missing');
+    }
+
+    public function testMapOperationsReturnNewMaps(): void {
+        $map = new Map(['a' => 1, 'b' => 2]);
+        $merged = $map->merge(['b' => 3, 'c' => 4], static fn(int $old, int $new): int => $old + $new);
+
+        self::assertSame(['a' => 1, 'b' => 2], $map->toArray());
+        self::assertSame(['a' => 1, 'b' => 5, 'c' => 4], $merged->toArray());
+        self::assertSame(['a' => 10, 'b' => 20], $map->mapValues(static fn(int $v): int => $v * 10)->toArray());
+        self::assertSame(['b' => 2], $map->filterKeys(static fn(string $key): bool => $key === 'b')->toArray());
+        self::assertSame([1, 2], $map->values()->toArray());
     }
 }

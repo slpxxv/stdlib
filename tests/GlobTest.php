@@ -12,9 +12,11 @@
 namespace Slpxxv\Stdlib\Tests;
 
 use Slpxxv\Stdlib\Glob;
+use Slpxxv\Stdlib\GlobOptions;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(Glob::class)]
+#[CoversClass(GlobOptions::class)]
 class GlobTest extends \PHPUnit\Framework\TestCase
 {
     public function testNonMatchingGlobReturnsEmptyArray(): void {
@@ -40,5 +42,13 @@ class GlobTest extends \PHPUnit\Framework\TestCase
         self::expectExceptionMessage('Pattern exceeds the maximum allowed length of 4096 characters');
 
         Glob::glob('/' . \str_repeat('spark', 10000));
+    }
+
+    public function testImmutableOptionsCanBeCombined(): void {
+        $base = new GlobOptions();
+        $options = $base->with(Glob::GLOB_NOSORT)->with(Glob::GLOB_ONLYDIR);
+
+        self::assertSame(0, $base->flags);
+        self::assertSame(Glob::GLOB_NOSORT | Glob::GLOB_ONLYDIR, $options->flags);
     }
 }

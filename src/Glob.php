@@ -37,7 +37,7 @@ class Glob
      *
      * @param string $pattern
      *  The pattern to search for. The pattern should follow glob pattern rules.
-     * @param int $flags
+     * @param int|GlobOptions $flags
      *  Additional flags to modify the behavior of the glob. Default is 0.
      *  If provided, the flags will be combined with bitwise OR operation.
      *  Possible flag values can be found in the static::$flagsMap property.

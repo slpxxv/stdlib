@@ -67,8 +67,8 @@ interface MapInterface extends Collection
      */
     public function remove(int|string $key): mixed;
 
-    /** @return $this */
-    public function values(): static;
+    /** @return \Slpxxv\Stdlib\ArrayCollection<int, TValue> */
+    public function values(): \Slpxxv\Stdlib\ArrayCollection;
 
     /** @return iterable<TKey, array{key: TKey, value: TValue}> */
     public function entries(): iterable;

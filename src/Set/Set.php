@@ -18,9 +18,11 @@ use Slpxxv\Stdlib\StdArray;
  *
  * @extends \Slpxxv\Stdlib\StdArray<TValue>
  * @implements \Slpxxv\Stdlib\Set\SetInterface<TValue>
+ * @psalm-consistent-constructor
  */
 class Set extends StdArray implements SetInterface
 {
+    /** @param array<array-key, TValue> $data */
     public function __construct(array $data = []) {
         parent::__construct([]);
 

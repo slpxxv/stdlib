@@ -9,12 +9,12 @@ use Slpxxv\Stdlib\Collection\CollectionInterface;
  * @template TValue
  *
  * @implements CollectionInterface<TKey, TValue>
+ * @psalm-consistent-constructor
  */
 class ArrayCollection implements CollectionInterface
 {
     /** @param array<TKey, TValue> $data */
-    public function __construct(protected array $data = [])
-    {
+    public function __construct(protected array $data = []) {
     }
 
     /**
@@ -24,20 +24,17 @@ class ArrayCollection implements CollectionInterface
      * @param iterable<TInputKey, TInputValue> $items
      * @return static<TInputKey, TInputValue>
      */
-    public static function fromIterable(iterable $items): static
-    {
+    public static function fromIterable(iterable $items): static {
         return new static(is_array($items) ? $items : iterator_to_array($items));
     }
 
     /** @return \Traversable<TKey, TValue> */
-    public function getIterator(): \Traversable
-    {
+    public function getIterator(): \Traversable {
         return new \ArrayIterator($this->data);
     }
 
     /** @param TKey $offset */
-    public function offsetExists(mixed $offset): bool
-    {
+    public function offsetExists(mixed $offset): bool {
         return array_key_exists($offset, $this->data);
     }
 
@@ -45,8 +42,7 @@ class ArrayCollection implements CollectionInterface
      * @param TKey $offset
      * @return TValue
      */
-    public function offsetGet(mixed $offset): mixed
-    {
+    public function offsetGet(mixed $offset): mixed {
         return $this->data[$offset];
     }
 
@@ -54,9 +50,9 @@ class ArrayCollection implements CollectionInterface
      * @param TKey|null $offset
      * @param TValue $value
      */
-    public function offsetSet(mixed $offset, mixed $value): void
-    {
+    public function offsetSet(mixed $offset, mixed $value): void {
         if ($offset === null) {
+            /** @psalm-suppress InvalidPropertyAssignmentValue */
             $this->data[] = $value;
             return;
         }
@@ -65,35 +61,29 @@ class ArrayCollection implements CollectionInterface
     }
 
     /** @param TKey $offset */
-    public function offsetUnset(mixed $offset): void
-    {
+    public function offsetUnset(mixed $offset): void {
         unset($this->data[$offset]);
     }
 
-    public function count(): int
-    {
+    public function count(): int {
         return count($this->data);
     }
 
-    public function clear(): void
-    {
+    public function clear(): void {
         $this->data = [];
     }
 
-    public function isEmpty(): bool
-    {
+    public function isEmpty(): bool {
         return $this->data === [];
     }
 
     /** @deprecated Use isEmpty() instead. */
-    public function empty(): bool
-    {
+    public function empty(): bool {
         return $this->isEmpty();
     }
 
     /** @return array<TKey, TValue> */
-    public function toArray(): array
-    {
+    public function toArray(): array {
         return $this->data;
     }
 
@@ -101,8 +91,7 @@ class ArrayCollection implements CollectionInterface
      * @param callable(TValue, TKey): mixed $callback
      * @return $this
      */
-    public function each(callable $callback): static
-    {
+    public function each(callable $callback): static {
         foreach ($this->data as $key => $item) {
             if ($callback($item, $key) === false) {
                 break;
@@ -114,20 +103,18 @@ class ArrayCollection implements CollectionInterface
 
     /**
      * @param callable(TValue, TKey): bool $callback
-     * @return static<TKey, TValue>
+     * @return static
      */
-    public function filter(callable $callback): static
-    {
+    public function filter(callable $callback): static {
         return new static(array_filter($this->data, $callback, ARRAY_FILTER_USE_BOTH));
     }
 
     /**
      * @template TOutput
      * @param callable(TValue, TKey): TOutput $callback
-     * @return static<TKey, TOutput>
+     * @return static
      */
-    public function map(callable $callback): static
-    {
+    public function map(callable $callback): static {
         $result = [];
 
         foreach ($this->data as $key => $value) {
@@ -143,8 +130,7 @@ class ArrayCollection implements CollectionInterface
      * @param TAccumulator $initial
      * @return TAccumulator
      */
-    public function reduce(callable $callback, mixed $initial): mixed
-    {
+    public function reduce(callable $callback, mixed $initial): mixed {
         $accumulator = $initial;
 
         foreach ($this->data as $key => $value) {
@@ -154,9 +140,8 @@ class ArrayCollection implements CollectionInterface
         return $accumulator;
     }
 
-    /** @return static<int, TValue> */
-    public function values(): static
-    {
+    /** @return static */
+    public function values(): static {
         return new static(array_values($this->data));
     }
 
@@ -164,8 +149,7 @@ class ArrayCollection implements CollectionInterface
      * @param callable(TValue, TKey): bool $predicate
      * @return TValue|null
      */
-    public function find(callable $predicate): mixed
-    {
+    public function find(callable $predicate): mixed {
         foreach ($this->data as $key => $value) {
             if ($predicate($value, $key)) {
                 return $value;
@@ -179,8 +163,7 @@ class ArrayCollection implements CollectionInterface
      * @param callable(TValue, TKey): bool $predicate
      * @return TValue
      */
-    public function findOrFail(callable $predicate): mixed
-    {
+    public function findOrFail(callable $predicate): mixed {
         foreach ($this->data as $key => $value) {
             if ($predicate($value, $key)) {
                 return $value;
@@ -191,8 +174,7 @@ class ArrayCollection implements CollectionInterface
     }
 
     /** @param callable(TValue, TKey): bool $predicate */
-    public function any(callable $predicate): bool
-    {
+    public function any(callable $predicate): bool {
         foreach ($this->data as $key => $value) {
             if ($predicate($value, $key)) {
                 return true;
@@ -203,8 +185,7 @@ class ArrayCollection implements CollectionInterface
     }
 
     /** @param callable(TValue, TKey): bool $predicate */
-    public function all(callable $predicate): bool
-    {
+    public function every(callable $predicate): bool {
         foreach ($this->data as $key => $value) {
             if (!$predicate($value, $key)) {
                 return false;
@@ -215,8 +196,7 @@ class ArrayCollection implements CollectionInterface
     }
 
     /** @return TValue */
-    public function first(): mixed
-    {
+    public function first(): mixed {
         $key = array_key_first($this->data);
 
         if ($key === null) {
@@ -227,14 +207,12 @@ class ArrayCollection implements CollectionInterface
     }
 
     /** @return TValue|null */
-    public function firstOrNull(): mixed
-    {
+    public function firstOrNull(): mixed {
         return $this->isEmpty() ? null : $this->first();
     }
 
     /** @return TValue */
-    public function last(): mixed
-    {
+    public function last(): mixed {
         $key = array_key_last($this->data);
 
         if ($key === null) {
@@ -245,8 +223,7 @@ class ArrayCollection implements CollectionInterface
     }
 
     /** @return TValue|null */
-    public function lastOrNull(): mixed
-    {
+    public function lastOrNull(): mixed {
         return $this->isEmpty() ? null : $this->last();
     }
 }

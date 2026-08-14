@@ -59,4 +59,16 @@ class DOMDocumentFactoryTest extends TestCase
 
         self::assertFalse($restoredState);
     }
+
+    public function testInternalErrorStateIsRestoredAfterException(): void {
+        $previousState = libxml_use_internal_errors(false);
+
+        try {
+            DOMDocumentFactory::fromString('<invalid>');
+        } catch (UnparseableException) {
+            self::assertFalse(libxml_use_internal_errors());
+        } finally {
+            libxml_use_internal_errors($previousState);
+        }
+    }
 }

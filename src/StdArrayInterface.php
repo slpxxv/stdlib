@@ -49,7 +49,7 @@ interface StdArrayInterface extends \ArrayAccess, \Countable, \IteratorAggregate
     /**
      * Run a filter over a collection.
      *
-     * @param callable(TValue): bool $callback
+     * @param callable(TValue, array-key): bool $callback
      * @return $this
      */
     public function filter(callable $callback): static;

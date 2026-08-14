@@ -23,6 +23,9 @@ use Slpxxv\Stdlib\Exception\KeyNotFoundException;
  */
 class Map extends StdArray implements MapInterface
 {
+    /** @var array<TKey, TValue> */
+    protected array $data = [];
+
     /**
      * @inheritDoc
      *
