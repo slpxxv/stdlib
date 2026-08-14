@@ -36,7 +36,7 @@ jobs:
         with:
           coverage: none
           tools: cs2pr
-          php-version: '8.2'
+          php-version: '8.4'
 
       - name: Install dependencies
         uses: ramsey/composer-install@v3

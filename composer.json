@@ -2,17 +2,17 @@
     "name": "slpxxv/stdlib",
     "description": "An extension to the Standard PHP Library (SPL), introducing abstract data types like stacks, maps, and hash maps. Enjoy the benefits of class-based functions in PHP with an intuitive and object-oriented API.",
     "license": "MIT",
-    "type": "project",
+    "type": "library",
     "require": {
         "php": ">= 8.1",
         "ext-dom": "*",
         "ext-libxml": "*"
     },
     "require-dev": {
-        "charonlab/coding-standard": "1.2.x-dev",
-        "phpunit/phpunit": "^11.1@dev",
+        "charonlab/coding-standard": "^1.2",
+        "phpunit/phpunit": "^10.5 || ^11.5",
         "roave/security-advisories": "dev-latest",
-        "vimeo/psalm": "^6.0@dev"
+        "vimeo/psalm": "^5.26 || ^6.0"
     },
     "minimum-stability": "dev",
     "autoload": {
@@ -29,15 +29,19 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
         },
-        "platform": {
-            "php": "8.2.15"
-        },
         "sort-packages": true
     },
+    "prefer-stable": true,
     "scripts": {
         "lint-check": "phpcs",
         "lint-fix": "phpcbf",
-        "static-analysis": "psalm --shepherd --stats",
-        "test": "phpunit --colors=always"
+        "static-analysis": "psalm --stats",
+        "test": "phpunit --colors=always",
+        "test-coverage": "phpunit --coverage-text --coverage-clover=build/coverage.xml",
+        "check": [
+            "@lint-check",
+            "@static-analysis",
+            "@test"
+        ]
     }
 }
