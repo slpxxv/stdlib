@@ -53,4 +53,11 @@ class GlobTest extends \PHPUnit\Framework\TestCase
         self::assertSame(0, $base->flags);
         self::assertSame(Glob::GLOB_NOSORT | Glob::GLOB_ONLYDIR, $options->flags);
     }
+
+    public function testFlagsAreCombined(): void {
+        $result = Glob::glob(__DIR__ . '/*', Glob::GLOB_MARK | Glob::GLOB_ONLYDIR);
+
+        self::assertContains(__DIR__ . '/Fixture/', $result);
+        self::assertNotContains(__FILE__, $result);
+    }
 }

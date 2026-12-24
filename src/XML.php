@@ -55,7 +55,7 @@ class XML
         // phpcs:disable
         if (
             $xpaths === null
-            && ($element->ownerDocument->documentElement !== null)
+            && ($element->ownerDocument->documentElement instanceof \DOMElement)
             && ($element->isSameNode($element->ownerDocument->documentElement))
         ) {
         // phpcs:enable
