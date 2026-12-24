@@ -35,7 +35,7 @@ jobs:
           php-version: '8.4'
 
       - name: Install dependencies
-        uses: ramsey/composer-install@v3
+        uses: ramsey/composer-install@v4
 
       - name: Check automated refactorings
         run: composer refactor:check
@@ -57,7 +57,7 @@ jobs:
           tools: infection
 
       - name: Install dependencies
-        uses: ramsey/composer-install@v3
+        uses: ramsey/composer-install@v4
 
       - name: Run mutation tests
         run: composer mutation
