@@ -56,4 +56,17 @@ final class LazySequenceTest extends TestCase
         self::expectException(\InvalidArgumentException::class);
         LazySequence::fromIterable(new \ArrayIterator([1]));
     }
+
+    public function testMapPreservesKeys(): void {
+        $sequence = LazySequence::fromIterable(['a' => 1, 'b' => 2]);
+
+        self::assertSame(
+            ['a' => 10, 'b' => 20],
+            $sequence->map(static fn(int $v): int => $v * 10)->toArray(),
+        );
+    }
+
+    public function testZeroLimitGivesAnEmptySequence(): void {
+        self::assertSame([], LazySequence::fromIterable([1, 2])->take(0)->toArray());
+    }
 }

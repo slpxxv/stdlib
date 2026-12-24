@@ -19,6 +19,7 @@ use Slpxxv\Stdlib\Exception\KeyNotFoundException;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 #[CoversClass(Map::class)]
+#[CoversClass(KeyNotFoundException::class)]
 class MapTest extends \PHPUnit\Framework\TestCase
 {
     public function testKeys(): void {
@@ -106,5 +107,14 @@ class MapTest extends \PHPUnit\Framework\TestCase
         self::assertSame(['a' => 10, 'b' => 20], $map->mapValues(static fn(int $v): int => $v * 10)->toArray());
         self::assertSame(['b' => 2], $map->filterKeys(static fn(string $key): bool => $key === 'b')->toArray());
         self::assertSame([1, 2], $map->values()->toArray());
+    }
+
+    public function testAppendingWithoutAKeyNamesTheValue(): void {
+        $map = new Map();
+
+        self::expectException(\InvalidArgumentException::class);
+        self::expectExceptionMessage("Key must be provided for value 'foo'");
+
+        $map[] = 'foo';
     }
 }

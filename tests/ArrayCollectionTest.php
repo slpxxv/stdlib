@@ -60,4 +60,17 @@ final class ArrayCollectionTest extends TestCase
         self::expectException(\RuntimeException::class);
         (new ArrayCollection([1]))->findOrFail(static fn(int $value): bool => $value > 1);
     }
+
+    public function testFindOrFailReturnsTheFirstMatchingElement(): void {
+        $collection = new ArrayCollection([1, 2, 3]);
+
+        self::assertSame(2, $collection->findOrFail(static fn(int $value): bool => $value > 1));
+    }
+
+    public function testAnyChecksTheElements(): void {
+        $collection = new ArrayCollection([1, 2, 3]);
+
+        self::assertTrue($collection->any(static fn(int $value): bool => $value === 3));
+        self::assertFalse($collection->any(static fn(int $value): bool => $value > 3));
+    }
 }

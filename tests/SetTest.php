@@ -81,4 +81,20 @@ class SetTest extends \PHPUnit\Framework\TestCase
         self::assertTrue($left->remove(1));
         self::assertFalse($left->remove(99));
     }
+
+    public function testElementsAreComparedStrictly(): void {
+        $set = new Set([1, '1']);
+
+        self::assertSame([1, '1'], $set->all());
+        self::assertSame([1], $set->intersect(new Set([1]))->all());
+        self::assertSame(['1'], $set->diff(new Set([1]))->all());
+    }
+
+    public function testRemoveIsStrictByDefaultAndReindexes(): void {
+        $set = new Set([1, 2, 3]);
+
+        self::assertFalse($set->remove('1'));
+        self::assertTrue($set->remove('1', false));
+        self::assertSame([2, 3], $set->all());
+    }
 }

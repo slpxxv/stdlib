@@ -21,6 +21,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(DOMDocumentFactory::class)]
+#[CoversClass(UnparseableException::class)]
 class DOMDocumentFactoryTest extends TestCase
 {
     public function testCreateMethodCreatesNewDOMDocumentInstance(): void {
